@@ -11,10 +11,9 @@ export const HEADER_CSS = `
 .brand-header {
   box-sizing: border-box;
   display: flex;
-  align-items: center;
-  gap: 0.85rem;
-  min-height: 4.25rem;
-  padding: 0.7rem 1rem;
+  align-items: stretch;
+  min-height: 2.35rem;
+  padding: 0 0.7rem 0 0.45rem;
   background: var(--brand-background);
   color: var(--brand-foreground);
   border-bottom: 1px solid var(--brand-border);
@@ -24,10 +23,45 @@ export const HEADER_CSS = `
 .brand-header *::after {
   box-sizing: border-box;
 }
+.brand-segment {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.35rem;
+  padding: 0.2rem 0.85rem 0.2rem 0.55rem;
+}
+.brand-segment + .brand-segment {
+  padding-left: 0.95rem;
+}
+.brand-segment:not(:last-child) {
+  padding-right: 1.15rem;
+}
+.brand-segment:not(:last-child)::before,
+.brand-segment:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  right: 0.05rem;
+  width: 0.62rem;
+  border-right: 1.5px solid var(--brand-muted);
+  pointer-events: none;
+}
+.brand-segment:not(:last-child)::before {
+  top: 0;
+  height: 50%;
+  transform: skewX(28deg);
+  transform-origin: top right;
+}
+.brand-segment:not(:last-child)::after {
+  bottom: 0;
+  height: 50%;
+  transform: skewX(-28deg);
+  transform-origin: bottom right;
+}
 .brand-icon {
   flex: 0 0 auto;
-  width: 2.85rem;
-  height: 2.85rem;
+  width: 1.45rem;
+  height: 1.45rem;
   color: var(--brand-foreground);
 }
 .brand-icon svg {
@@ -46,12 +80,9 @@ export const HEADER_CSS = `
   font: inherit;
 }
 .brand-name {
-  font-size: 1.15rem;
+  font-size: 0.92rem;
   letter-spacing: 0.01em;
-}
-.brand-sep {
-  color: var(--brand-muted);
-  font-size: 1.05rem;
+  white-space: nowrap;
 }
 .brand-type {
   position: relative;
@@ -59,12 +90,13 @@ export const HEADER_CSS = `
 .brand-type-button {
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
   margin: 0;
-  padding: 0.15rem 0;
+  padding: 0;
   border: 0;
   background: transparent;
   color: var(--brand-muted);
+  font-size: 0.88rem;
+  white-space: nowrap;
   cursor: pointer;
 }
 .brand-type-button:hover,
@@ -82,38 +114,29 @@ export const HEADER_CSS = `
 .brand-menu a:focus-visible {
   box-shadow: 0 0 0 2px var(--brand-accent);
 }
-.brand-caret {
-  width: 0.55rem;
-  height: 0.55rem;
-  border-right: 1.5px solid currentColor;
-  border-bottom: 1.5px solid currentColor;
-  transform: translateY(-1px) rotate(45deg);
-}
-.brand-type-button[aria-expanded="true"] .brand-caret {
-  transform: translateY(2px) rotate(225deg);
-}
 .brand-menu {
   position: absolute;
-  top: calc(100% + 0.45rem);
-  left: 0;
+  top: calc(100% + 0.2rem);
+  left: 0.35rem;
   z-index: 20;
-  min-width: 11rem;
+  min-width: 9.5rem;
   margin: 0;
-  padding: 0.35rem 0;
+  padding: 0.2rem 0;
   list-style: none;
   background: var(--brand-background);
   color: var(--brand-foreground);
   border: 1px solid var(--brand-border);
-  box-shadow: 0 10px 24px rgb(0 0 0 / 0.18);
+  box-shadow: 0 8px 18px rgb(0 0 0 / 0.16);
 }
 .brand-menu[hidden] {
   display: none;
 }
 .brand-menu a {
   display: block;
-  padding: 0.45rem 0.8rem;
+  padding: 0.32rem 0.7rem;
   color: inherit;
   text-decoration: none;
+  font-size: 0.88rem;
 }
 .brand-menu a:hover,
 .brand-menu a:focus-visible {
@@ -121,24 +144,29 @@ export const HEADER_CSS = `
   outline: none;
 }
 .brand-site {
-  font-size: 1.05rem;
+  font-size: 0.92rem;
+  white-space: nowrap;
 }
 .brand-status {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 0 0.4rem;
   color: var(--brand-muted);
-  font-size: 0.95rem;
+  font-size: 0.88rem;
 }
 @media (max-width: 640px) {
   .brand-header {
     flex-wrap: wrap;
-    gap: 0.45rem 0.65rem;
+    padding-right: 0.4rem;
   }
-  .brand-icon {
-    width: 2.35rem;
-    height: 2.35rem;
+  .brand-segment {
+    min-height: 2.1rem;
   }
   .brand-name,
-  .brand-site {
-    font-size: 1rem;
+  .brand-site,
+  .brand-type-button {
+    font-size: 0.84rem;
   }
 }
 `;

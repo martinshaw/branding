@@ -112,13 +112,13 @@ export class MartinBrandHeader extends ElementBase {
     const body = !schema
       ? `<p class="brand-status">${this.#error ?? "Loading header"}</p>`
       : `
-        <span class="brand-icon" aria-hidden="true">${schema.icon}</span>
-        <a class="brand-name" href="${escapeAttr(schema.brandHref)}">${escapeText(schema.brandName)}</a>
-        <span class="brand-sep" aria-hidden="true">/</span>
-        <div class="brand-type">
+        <div class="brand-segment">
+          <span class="brand-icon" aria-hidden="true">${schema.icon}</span>
+          <a class="brand-name" href="${escapeAttr(schema.brandHref)}">${escapeText(schema.brandName)}</a>
+        </div>
+        <div class="brand-segment brand-type">
           <button type="button" class="brand-type-button" aria-expanded="${this.#open}" aria-haspopup="menu">
             ${escapeText(schema.siteType)}
-            <span class="brand-caret" aria-hidden="true"></span>
           </button>
           <ul class="brand-menu" role="menu" ${this.#open ? "" : "hidden"}>
             ${schema.menu
@@ -129,8 +129,9 @@ export class MartinBrandHeader extends ElementBase {
               .join("")}
           </ul>
         </div>
-        <span class="brand-sep" aria-hidden="true">/</span>
-        <a class="brand-site" href="${escapeAttr(schema.siteHref)}">${escapeText(schema.siteName)}</a>
+        <div class="brand-segment">
+          <a class="brand-site" href="${escapeAttr(schema.siteHref)}">${escapeText(schema.siteName)}</a>
+        </div>
       `;
 
     shadow.innerHTML = `

@@ -77,18 +77,17 @@ export function BrandHeader({ site, schemaUrl, palette }: BrandHeaderProps) {
         <p className="brand-status">{error ?? "Loading header"}</p>
       ) : (
         <>
-          <span
-            className="brand-icon"
-            aria-hidden="true"
-            dangerouslySetInnerHTML={{ __html: schema.icon }}
-          />
-          <a className="brand-name" href={schema.brandHref}>
-            {schema.brandName}
-          </a>
-          <span className="brand-sep" aria-hidden="true">
-            /
-          </span>
-          <div className="brand-type">
+          <div className="brand-segment">
+            <span
+              className="brand-icon"
+              aria-hidden="true"
+              dangerouslySetInnerHTML={{ __html: schema.icon }}
+            />
+            <a className="brand-name" href={schema.brandHref}>
+              {schema.brandName}
+            </a>
+          </div>
+          <div className="brand-segment brand-type">
             <button
               type="button"
               className="brand-type-button"
@@ -98,7 +97,6 @@ export function BrandHeader({ site, schemaUrl, palette }: BrandHeaderProps) {
               onClick={() => setOpen((value) => !value)}
             >
               {schema.siteType}
-              <span className="brand-caret" aria-hidden="true" />
             </button>
             <ul className="brand-menu" id={menuId} role="menu" hidden={!open}>
               {schema.menu.map((item) => (
@@ -110,12 +108,11 @@ export function BrandHeader({ site, schemaUrl, palette }: BrandHeaderProps) {
               ))}
             </ul>
           </div>
-          <span className="brand-sep" aria-hidden="true">
-            /
-          </span>
-          <a className="brand-site" href={schema.siteHref}>
-            {schema.siteName}
-          </a>
+          <div className="brand-segment">
+            <a className="brand-site" href={schema.siteHref}>
+              {schema.siteName}
+            </a>
+          </div>
         </>
       )}
     </header>
