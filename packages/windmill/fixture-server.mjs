@@ -1,7 +1,7 @@
 import { createServer } from "node:http";
 import { resolveHeaderSchema } from "./dist/catalog.js";
 
-const port = Number(process.env.FIXTURE_PORT || 8787);
+const port = Number(process.env.FIXTURE_PORT || 49214);
 
 const server = createServer((request, response) => {
   const url = new URL(request.url || "/", `http://${request.headers.host || "127.0.0.1"}`);

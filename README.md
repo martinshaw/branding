@@ -14,7 +14,7 @@ Martin Shaw identity header, shared by the React sites and the plain HTML sites.
 
 Copy `.env.example` to `.env` and set `BRAND_SCHEMA_URL` to the public Windmill HTTP route. The header packages embed that URL at build time.
 
-Until the route exists, the example sites call the local fixture at `http://127.0.0.1:8787/schema`.
+Until the route exists, the example sites call the local fixture at `http://127.0.0.1:49214/schema`.
 
 ## Develop
 

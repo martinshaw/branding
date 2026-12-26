@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { BrandHeader, type PaletteOverride } from "@martinshaw/header-react";
 
-const SCHEMA_URL = "http://127.0.0.1:8787/schema";
+const SCHEMA_URL = "http://127.0.0.1:49214/schema";
 
 const OVERRIDE: PaletteOverride = {
   background: "#2b1d14",
