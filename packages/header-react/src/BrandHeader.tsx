@@ -3,7 +3,8 @@ import {
   HEADER_CSS,
   embeddedSchemaUrl,
   fetchHeaderSchema,
-  mergePalette,
+  paletteStyle,
+  resolvePalette,
   type HeaderSchema,
 } from "@martinshaw/header-core";
 import type { PaletteOverride } from "./types";
@@ -59,16 +60,8 @@ export function BrandHeader({ site, schemaUrl, palette }: BrandHeaderProps) {
     };
   }, [open]);
 
-  const colours = schema ? mergePalette(schema.palette, palette) : undefined;
-  const style = colours
-    ? ({
-        "--brand-background": colours.background,
-        "--brand-foreground": colours.foreground,
-        "--brand-muted": colours.muted,
-        "--brand-border": colours.border,
-        "--brand-accent": colours.accent,
-      } as CSSProperties)
-    : undefined;
+  const colours = resolvePalette(palette, schema?.palette);
+  const style = paletteStyle(colours) as CSSProperties;
 
   return (
     <header className="brand-header" ref={rootRef} style={style} aria-busy={!schema && !error}>

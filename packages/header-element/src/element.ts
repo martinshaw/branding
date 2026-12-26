@@ -2,7 +2,8 @@ import {
   HEADER_CSS,
   embeddedSchemaUrl,
   fetchHeaderSchema,
-  mergePalette,
+  paletteStyle,
+  resolvePalette,
   type HeaderSchema,
 } from "@martinshaw/header-core";
 import type { PaletteOverride } from "./types";
@@ -57,8 +58,13 @@ export class MartinBrandHeader extends ElementBase {
     document.removeEventListener("keydown", this.onDocumentKey);
   }
 
-  attributeChangedCallback() {
-    if (this.isConnected) this.load();
+  attributeChangedCallback(name: string) {
+    if (!this.isConnected) return;
+    if (name === "palette") {
+      this.render();
+      return;
+    }
+    this.load();
   }
 
   private onDocumentPointer = (event: MouseEvent) => {
@@ -104,10 +110,9 @@ export class MartinBrandHeader extends ElementBase {
     if (!shadow) return;
 
     const schema = this.#schema;
-    const colours = schema ? mergePalette(schema.palette, this.palette) : undefined;
-    const style = colours
-      ? `--brand-background:${colours.background};--brand-foreground:${colours.foreground};--brand-muted:${colours.muted};--brand-border:${colours.border};--brand-accent:${colours.accent};`
-      : "";
+    const colours = resolvePalette(this.palette, schema?.palette);
+    const vars = paletteStyle(colours);
+    const style = `--brand-background:${vars["--brand-background"]};--brand-foreground:${vars["--brand-foreground"]};--brand-muted:${vars["--brand-muted"]};--brand-border:${vars["--brand-border"]};--brand-accent:${vars["--brand-accent"]};`;
 
     const body = !schema
       ? `<p class="brand-status">${this.#error ?? "Loading header"}</p>`

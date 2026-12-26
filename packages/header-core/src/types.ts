@@ -18,7 +18,7 @@ export type HeaderSchema = {
   siteType: string;
   siteName: string;
   siteHref: string;
-  palette: Palette;
+  palette?: Palette;
   menu: MenuItem[];
 };
 

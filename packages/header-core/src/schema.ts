@@ -33,8 +33,8 @@ export function parseHeaderSchema(value: unknown): HeaderSchema {
     }
   }
 
-  if (!isPalette(schema.palette)) {
-    throw new Error("Header schema is missing a complete palette.");
+  if (schema.palette !== undefined && !isPalette(schema.palette)) {
+    throw new Error("Header schema palette is incomplete.");
   }
 
   if (!Array.isArray(schema.menu) || !schema.menu.every(isMenuItem)) {
@@ -48,14 +48,31 @@ export function parseHeaderSchema(value: unknown): HeaderSchema {
     siteType: schema.siteType as string,
     siteName: schema.siteName as string,
     siteHref: schema.siteHref as string,
-    palette: schema.palette,
+    ...(isPalette(schema.palette) ? { palette: schema.palette } : {}),
     menu: schema.menu,
   };
 }
 
+export const DEFAULT_PALETTE: Palette = {
+  background: "#191a1a",
+  foreground: "#f2f2f2",
+  muted: "#b7b7b7",
+  border: "#3a3b3c",
+  accent: "#f2f2f2",
+};
+
 export function mergePalette(base: Palette, override?: PaletteOverride | null): Palette {
   if (!override) return base;
   return { ...base, ...override };
+}
+
+export function resolvePalette(
+  appPalette?: PaletteOverride | null,
+  schemaPalette?: Palette | null,
+): Palette {
+  if (appPalette) return mergePalette(DEFAULT_PALETTE, appPalette);
+  if (schemaPalette) return schemaPalette;
+  return DEFAULT_PALETTE;
 }
 
 export function schemaRequestUrl(baseUrl: string, site?: string, host?: string): string {

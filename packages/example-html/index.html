@@ -7,14 +7,17 @@
     <link rel="stylesheet" href="/src/styles.css" />
   </head>
   <body>
-    <martin-brand-header site="example-html"></martin-brand-header>
+    <martin-brand-header
+      site="example-html"
+      palette='{"background":"#f6f1e7","foreground":"#1d1a16","muted":"#6d6458","border":"#d9cfc0","accent":"#8a3b12"}'
+    ></martin-brand-header>
     <main>
       <h1>HTML header example</h1>
       <p>
-        This site depends on <code>@martinshaw/header-element</code>. The header loads its schema on
-        page load. Click the site type to open the menu, and the site name to return to this site.
+        This site depends on <code>@martinshaw/header-element</code>. The header uses this site&apos;s
+        palette immediately, then loads its schema on page load. Click the site type to open the
+        menu, and the site name to return to this site.
       </p>
-      <button type="button" id="palette-toggle">Override palette</button>
     </main>
     <script type="module" src="/src/main.js"></script>
   </body>
