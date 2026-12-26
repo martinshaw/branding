@@ -12,4 +12,6 @@ test("web component package emits ESM and CJS builds", async () => {
   assert.equal(typeof cjs.registerBrandHeader, "function");
   assert.match(readFileSync(new URL("../dist/index.d.ts", import.meta.url), "utf8"), /MartinBrandHeader/);
   assert.match(readFileSync(new URL("../dist/header-element.js", import.meta.url), "utf8"), /martin-brand-header/);
+  assert.match(readFileSync(new URL("../dist/header-element.js", import.meta.url), "utf8"), /data:font\/woff2;base64,/);
+  assert.match(readFileSync(new URL("../dist/header-element.js", import.meta.url), "utf8"), /font-display:block/);
 });

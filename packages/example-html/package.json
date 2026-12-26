@@ -4,8 +4,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite --host 127.0.0.1 --port 5174",
-    "build": "vite build",
+    "dev": "node ../../scripts/copy-example-fonts.mjs && vite --host 127.0.0.1 --port 5174",
+    "build": "node ../../scripts/copy-example-fonts.mjs && vite build",
     "preview": "vite preview --host 127.0.0.1 --port 4174",
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },

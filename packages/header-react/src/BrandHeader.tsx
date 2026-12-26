@@ -1,7 +1,9 @@
 import { useEffect, useId, useRef, useState, type CSSProperties } from "react";
 import {
   HEADER_CSS,
+  brandFontReady,
   embeddedSchemaUrl,
+  ensureBrandFont,
   fetchHeaderSchema,
   paletteStyle,
   resolvePalette,
@@ -21,6 +23,17 @@ export function BrandHeader({ site, schemaUrl, palette }: BrandHeaderProps) {
   const [schema, setSchema] = useState<HeaderSchema | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [open, setOpen] = useState(false);
+  const [fontReady, setFontReady] = useState(brandFontReady);
+
+  useEffect(() => {
+    let active = true;
+    ensureBrandFont().then(() => {
+      if (active) setFontReady(true);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -64,7 +77,13 @@ export function BrandHeader({ site, schemaUrl, palette }: BrandHeaderProps) {
   const style = paletteStyle(colours) as CSSProperties;
 
   return (
-    <header className="brand-header" ref={rootRef} style={style} aria-busy={!schema && !error}>
+    <header
+      className="brand-header"
+      ref={rootRef}
+      style={style}
+      aria-busy={!schema && !error}
+      data-font-pending={fontReady ? undefined : "true"}
+    >
       <style>{HEADER_CSS}</style>
       {!schema ? (
         <p className="brand-status">{error ?? "Loading header"}</p>

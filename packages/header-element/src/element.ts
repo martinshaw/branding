@@ -1,6 +1,8 @@
 import {
   HEADER_CSS,
+  brandFontReady,
   embeddedSchemaUrl,
+  ensureBrandFont,
   fetchHeaderSchema,
   paletteStyle,
   resolvePalette,
@@ -31,10 +33,15 @@ export class MartinBrandHeader extends ElementBase {
   #open = false;
   #palette: PaletteOverride | undefined;
   #abort: AbortController | null = null;
+  #fontReady = brandFontReady();
 
   constructor() {
     super();
     this.attachShadow({ mode: "open" });
+    void ensureBrandFont().then(() => {
+      this.#fontReady = true;
+      if (this.isConnected) this.render();
+    });
   }
 
   get palette(): PaletteOverride | undefined {
@@ -141,7 +148,7 @@ export class MartinBrandHeader extends ElementBase {
 
     shadow.innerHTML = `
       <style>${HEADER_CSS}</style>
-      <header class="brand-header" style="${style}" aria-busy="${!schema && !this.#error}">
+      <header class="brand-header" style="${style}" aria-busy="${!schema && !this.#error}" data-font-pending="${this.#fontReady ? "false" : "true"}">
         ${body}
       </header>
     `;

@@ -6,7 +6,14 @@ export const HEADER_CSS = `
   --brand-border: #3a3b3c;
   --brand-accent: #f2f2f2;
   display: block;
-  font-family: "Source Sans Pro", "Segoe UI", sans-serif;
+  font-family: "Source Sans 3", "Source Sans Pro", "Segoe UI", sans-serif;
+}
+.brand-header[data-font-pending="true"] .brand-name,
+.brand-header[data-font-pending="true"] .brand-site,
+.brand-header[data-font-pending="true"] .brand-type-button,
+.brand-header[data-font-pending="true"] .brand-status,
+.brand-header[data-font-pending="true"] .brand-menu {
+  visibility: hidden;
 }
 .brand-header {
   box-sizing: border-box;
