@@ -17,10 +17,7 @@ const server = createServer((request, response) => {
   }
 
   if (request.method === "GET" && url.pathname === "/schema") {
-    const schema = resolveHeaderSchema(
-      url.searchParams.get("site") || undefined,
-      url.searchParams.get("host") || undefined,
-    );
+    const schema = resolveHeaderSchema();
     response.writeHead(200, { "Content-Type": "application/json; charset=utf-8" });
     response.end(JSON.stringify(schema));
     return;

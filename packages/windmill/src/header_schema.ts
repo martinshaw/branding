@@ -2,10 +2,8 @@ import { resolveHeaderSchema } from "./catalog";
 
 /**
  * Windmill HTTP route entrypoint.
- * Map the request query onto these arguments:
- * - site: optional site id, such as marchive or example-react
- * - host: optional request host, used when site is omitted
+ * The response lists the site-type dropdown options and their nested menu items.
  */
-export async function main(site?: string, host?: string) {
-  return resolveHeaderSchema(site, host);
+export async function main() {
+  return resolveHeaderSchema();
 }

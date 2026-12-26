@@ -1,26 +1,41 @@
 import { useEffect, useId, useRef, useState, type CSSProperties } from "react";
 import {
   HEADER_CSS,
+  KAMON_SVG,
   brandFontReady,
   embeddedSchemaUrl,
   ensureBrandFont,
   fetchHeaderSchema,
   paletteStyle,
   resolvePalette,
-  type HeaderSchema,
+  type MenuItem,
 } from "@martinshaw/header-core";
 import type { PaletteOverride } from "./types";
 
 export type BrandHeaderProps = {
+  brandName?: string;
+  brandHref?: string;
+  siteType: string;
+  siteName: string;
+  siteHref?: string;
   site?: string;
   schemaUrl?: string;
   palette?: PaletteOverride;
 };
 
-export function BrandHeader({ site, schemaUrl, palette }: BrandHeaderProps) {
+export function BrandHeader({
+  brandName = "Martin Shaw",
+  brandHref = "https://martinshaw.co",
+  siteType,
+  siteName,
+  siteHref = "/",
+  site,
+  schemaUrl,
+  palette,
+}: BrandHeaderProps) {
   const menuId = useId();
   const rootRef = useRef<HTMLElement>(null);
-  const [schema, setSchema] = useState<HeaderSchema | null>(null);
+  const [menu, setMenu] = useState<MenuItem[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [open, setOpen] = useState(false);
   const [fontReady, setFontReady] = useState(brandFontReady);
@@ -38,7 +53,7 @@ export function BrandHeader({ site, schemaUrl, palette }: BrandHeaderProps) {
   useEffect(() => {
     const controller = new AbortController();
     const url = schemaUrl || embeddedSchemaUrl();
-    setSchema(null);
+    setMenu(null);
     setError(null);
 
     fetchHeaderSchema(url, {
@@ -46,10 +61,10 @@ export function BrandHeader({ site, schemaUrl, palette }: BrandHeaderProps) {
       host: window.location.host,
       signal: controller.signal,
     })
-      .then((next) => setSchema(next))
+      .then((schema) => setMenu(schema.menu))
       .catch((reason: unknown) => {
         if (controller.signal.aborted) return;
-        setError(reason instanceof Error ? reason.message : "Could not load the header schema.");
+        setError(reason instanceof Error ? reason.message : "Could not load the header menu.");
       });
 
     return () => controller.abort();
@@ -73,7 +88,7 @@ export function BrandHeader({ site, schemaUrl, palette }: BrandHeaderProps) {
     };
   }, [open]);
 
-  const colours = resolvePalette(palette, schema?.palette);
+  const colours = resolvePalette(palette);
   const style = paletteStyle(colours) as CSSProperties;
 
   return (
@@ -81,52 +96,63 @@ export function BrandHeader({ site, schemaUrl, palette }: BrandHeaderProps) {
       className="brand-header"
       ref={rootRef}
       style={style}
-      aria-busy={!schema && !error}
+      aria-busy={!menu && !error}
       data-font-pending={fontReady ? undefined : "true"}
     >
       <style>{HEADER_CSS}</style>
-      {!schema ? (
-        <p className="brand-status">{error ?? "Loading header"}</p>
-      ) : (
-        <>
-          <div className="brand-segment">
-            <span
-              className="brand-icon"
-              aria-hidden="true"
-              dangerouslySetInnerHTML={{ __html: schema.icon }}
-            />
-            <a className="brand-name" href={schema.brandHref}>
-              {schema.brandName}
-            </a>
-          </div>
-          <div className="brand-segment brand-type">
-            <button
-              type="button"
-              className="brand-type-button"
-              aria-expanded={open}
-              aria-haspopup="menu"
-              aria-controls={menuId}
-              onClick={() => setOpen((value) => !value)}
-            >
-              {schema.siteType}
-            </button>
-            <ul className="brand-menu" id={menuId} role="menu" hidden={!open}>
-              {schema.menu.map((item) => (
-                <li key={item.href} role="none">
-                  <a role="menuitem" href={item.href} onClick={() => setOpen(false)}>
-                    {item.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="brand-segment">
-            <a className="brand-site" href={schema.siteHref}>
-              {schema.siteName}
-            </a>
-          </div>
-        </>
-      )}
+      <div className="brand-segment">
+        <span
+          className="brand-icon"
+          aria-hidden="true"
+          dangerouslySetInnerHTML={{ __html: KAMON_SVG }}
+        />
+        <a className="brand-name" href={brandHref}>
+          {brandName}
+        </a>
+      </div>
+      <div className="brand-segment brand-type">
+        <button
+          type="button"
+          className="brand-type-button"
+          aria-expanded={open}
+          aria-haspopup="menu"
+          aria-controls={menuId}
+          onClick={() => setOpen((value) => !value)}
+        >
+          {siteType}
+        </button>
+        <ul className="brand-menu" id={menuId} role="menu" hidden={!open}>
+          {!menu ? (
+            <li role="none">
+              <span className="brand-menu-status">{error ?? "Loading menu"}</span>
+            </li>
+          ) : (
+            menu.map((item) => <MenuBranch key={item.href} item={item} onNavigate={() => setOpen(false)} />)
+          )}
+        </ul>
+      </div>
+      <div className="brand-segment">
+        <a className="brand-site" href={siteHref}>
+          {siteName}
+        </a>
+      </div>
     </header>
+  );
+}
+
+function MenuBranch({ item, onNavigate }: { item: MenuItem; onNavigate: () => void }) {
+  return (
+    <li role="none">
+      <a role="menuitem" href={item.href} onClick={onNavigate}>
+        {item.label}
+      </a>
+      {item.items?.length ? (
+        <ul className="brand-submenu" role="menu">
+          {item.items.map((child) => (
+            <MenuBranch key={child.href} item={child} onNavigate={onNavigate} />
+          ))}
+        </ul>
+      ) : null}
+    </li>
   );
 }

@@ -11,13 +11,20 @@ const PALETTE: Palette = {
 export function App() {
   return (
     <div className="page">
-      <BrandHeader site="example-react" palette={PALETTE} />
+      <BrandHeader
+        site="example-react"
+        brandName="Martin Shaw"
+        siteType="Product"
+        siteName="March-ve"
+        siteHref="/"
+        palette={PALETTE}
+      />
       <main>
         <h1>React header example</h1>
         <p>
-          This site depends on <code>@martinshaw/header-react</code>. The header uses this site's
-          palette immediately, then loads its schema on page load. Click the site type to open the
-          menu, and the site name to return to this site.
+          This site depends on <code>@martinshaw/header-react</code>. The header shows this site's
+          brand name, site type, site name, and palette immediately, then loads the site-type menu.
+          Click the site type to open the menu, and the site name to return to this site.
         </p>
       </main>
     </div>

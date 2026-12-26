@@ -4,7 +4,7 @@ Martin Shaw identity header, shared by the React sites and the plain HTML sites.
 
 ## Packages
 
-- `@martinshaw/windmill` returns the header schema.
+- `@martinshaw/windmill` returns the site-type dropdown options and their nested menu items.
 - `@martinshaw/header-react` is the React header, built as ESM and CJS.
 - `@martinshaw/header-element` is the web component header, built as ESM and CJS.
 - `@martinshaw/example-react` is a React site that depends on the React header.
@@ -16,7 +16,7 @@ Copy `.env.example` to `.env` and set `BRAND_SCHEMA_URL` to the address the brow
 
 The header embeds Source Sans 3, the current release of Source Sans Pro, and keeps header text hidden until that font is ready so the labels do not flash in a fallback face. Example pages declare the same font in the document head, with `font-display: block`, so body text waits for the embedded face instead of swapping from a fallback. A consuming page can link `@martinshaw/header-core/fonts.css` before first paint when its own text should use the same face.
 
-Pass the site palette from the consuming app. The React header takes a `palette` prop, and the web component takes a `palette` attribute. Those colours style the header before the schema response arrives.
+Pass the brand name, current site type, current site name, and palette from the consuming app. The React header takes those as props, and the web component takes them as attributes. The header shows them immediately. The schema request only loads the site-type menu and its nested items.
 
 The local fixture listens on `http://127.0.0.1:8787/schema`. The example `.env` requests `http://127.0.0.1:49214/schema`, which is the forwarded address for that fixture.
 

@@ -9,16 +9,10 @@ export type Palette = {
 export type MenuItem = {
   label: string;
   href: string;
+  items?: MenuItem[];
 };
 
 export type HeaderSchema = {
-  brandName: string;
-  brandHref: string;
-  icon: string;
-  siteType: string;
-  siteName: string;
-  siteHref: string;
-  palette?: Palette;
   menu: MenuItem[];
 };
 

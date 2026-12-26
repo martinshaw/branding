@@ -20,36 +20,38 @@ export function isMenuItem(value: unknown): value is MenuItem {
   return typeof item.label === "string" && typeof item.href === "string";
 }
 
+export function parseMenuItem(value: unknown): MenuItem {
+  if (!isMenuItem(value)) {
+    throw new Error("Header schema menu must be a list of label and href items.");
+  }
+
+  const item = value as MenuItem & { items?: unknown };
+  if (item.items === undefined) {
+    return { label: item.label, href: item.href };
+  }
+  if (!Array.isArray(item.items)) {
+    throw new Error("Header schema menu items must be a list of label and href items.");
+  }
+
+  return {
+    label: item.label,
+    href: item.href,
+    items: item.items.map((child) => parseMenuItem(child)),
+  };
+}
+
 export function parseHeaderSchema(value: unknown): HeaderSchema {
   if (!value || typeof value !== "object") {
     throw new Error("Header schema must be an object.");
   }
 
   const schema = value as Record<string, unknown>;
-  const required = ["brandName", "brandHref", "icon", "siteType", "siteName", "siteHref"] as const;
-  for (const key of required) {
-    if (typeof schema[key] !== "string" || schema[key] === "") {
-      throw new Error(`Header schema is missing ${key}.`);
-    }
-  }
-
-  if (schema.palette !== undefined && !isPalette(schema.palette)) {
-    throw new Error("Header schema palette is incomplete.");
-  }
-
-  if (!Array.isArray(schema.menu) || !schema.menu.every(isMenuItem)) {
+  if (!Array.isArray(schema.menu)) {
     throw new Error("Header schema menu must be a list of label and href items.");
   }
 
   return {
-    brandName: schema.brandName as string,
-    brandHref: schema.brandHref as string,
-    icon: schema.icon as string,
-    siteType: schema.siteType as string,
-    siteName: schema.siteName as string,
-    siteHref: schema.siteHref as string,
-    ...(isPalette(schema.palette) ? { palette: schema.palette } : {}),
-    menu: schema.menu,
+    menu: schema.menu.map((item) => parseMenuItem(item)),
   };
 }
 
@@ -66,12 +68,8 @@ export function mergePalette(base: Palette, override?: PaletteOverride | null): 
   return { ...base, ...override };
 }
 
-export function resolvePalette(
-  appPalette?: PaletteOverride | null,
-  schemaPalette?: Palette | null,
-): Palette {
+export function resolvePalette(appPalette?: PaletteOverride | null): Palette {
   if (appPalette) return mergePalette(DEFAULT_PALETTE, appPalette);
-  if (schemaPalette) return schemaPalette;
   return DEFAULT_PALETTE;
 }
 

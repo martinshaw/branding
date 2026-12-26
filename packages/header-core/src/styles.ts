@@ -187,9 +187,48 @@ export const HEADER_CSS = `
   font-size: 0.88rem;
 }
 .brand-menu a:hover,
-.brand-menu a:focus-visible {
+.brand-menu a:focus-visible,
+.brand-submenu a:hover,
+.brand-submenu a:focus-visible {
   background: color-mix(in srgb, var(--brand-foreground) 10%, var(--brand-background));
   outline: none;
+}
+.brand-menu li {
+  position: relative;
+}
+.brand-submenu {
+  display: none;
+  position: absolute;
+  top: 0;
+  left: calc(100% - 1px);
+  z-index: 21;
+  min-width: 9.5rem;
+  margin: 0;
+  padding: 0.2rem 0;
+  list-style: none;
+  background: var(--brand-background);
+  color: var(--brand-foreground);
+  border: 1px solid var(--brand-border);
+  box-shadow: 0 8px 18px rgb(0 0 0 / 0.16);
+}
+.brand-menu > li:hover > .brand-submenu,
+.brand-menu > li:focus-within > .brand-submenu,
+.brand-submenu li:hover > .brand-submenu,
+.brand-submenu li:focus-within > .brand-submenu {
+  display: block;
+}
+.brand-submenu a {
+  display: block;
+  padding: 0.32rem 0.95rem;
+  color: inherit;
+  text-decoration: none;
+  font-size: 0.88rem;
+}
+.brand-menu-status {
+  display: block;
+  padding: 0.32rem 0.95rem;
+  color: var(--brand-muted);
+  font-size: 0.88rem;
 }
 .brand-site {
   font-size: 0.92rem;
