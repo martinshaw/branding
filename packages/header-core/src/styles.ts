@@ -16,7 +16,7 @@ export const HEADER_CSS = `
   visibility: hidden;
 }
 .brand-header {
-  --brand-bar-height: 2.35rem;
+  --brand-bar-height: 38px;
   box-sizing: border-box;
   display: flex;
   align-items: stretch;
@@ -34,13 +34,21 @@ export const HEADER_CSS = `
 }
 .brand-segment {
   --brand-arrow: 0.7rem;
+  --brand-line: 1px;
   position: relative;
   isolation: isolate;
   display: flex;
   align-items: center;
   gap: 0.55rem;
-  min-height: calc(var(--brand-bar-height) - 1px);
+  min-height: var(--brand-bar-height);
   padding: 0.2rem 1.15rem 0.2rem 0.9rem;
+  z-index: 1;
+}
+.brand-segment:nth-of-type(2) {
+  z-index: 2;
+}
+.brand-segment:first-of-type {
+  z-index: 3;
 }
 .brand-segment + .brand-segment {
   margin-left: calc(var(--brand-arrow) * -1);
@@ -56,30 +64,29 @@ export const HEADER_CSS = `
 .brand-segment::before {
   content: "";
   position: absolute;
-  inset: 0;
-  z-index: -1;
+  inset: 0 0 2px 0;
+  z-index: -2;
   background: var(--brand-background);
-  border-bottom: 1px solid var(--brand-border);
   pointer-events: none;
   clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
 }
 .brand-segment:first-of-type:not(:last-child)::before {
   clip-path: polygon(
     0 0,
-    calc(100% - var(--brand-arrow)) 0,
-    100% 50%,
-    calc(100% - var(--brand-arrow)) 100%,
+    calc(100% - var(--brand-arrow) - var(--brand-line)) 0,
+    calc(100% - var(--brand-line)) 50%,
+    calc(100% - var(--brand-arrow) - var(--brand-line)) 100%,
     0 100%
   );
 }
 .brand-segment:not(:first-of-type):not(:last-child)::before {
   clip-path: polygon(
-    0 0,
-    calc(100% - var(--brand-arrow)) 0,
-    100% 50%,
-    calc(100% - var(--brand-arrow)) 100%,
-    0 100%,
-    var(--brand-arrow) 50%
+    var(--brand-line) 0,
+    calc(100% - var(--brand-arrow) - var(--brand-line)) 0,
+    calc(100% - var(--brand-line)) 50%,
+    calc(100% - var(--brand-arrow) - var(--brand-line)) 100%,
+    var(--brand-line) 100%,
+    calc(var(--brand-arrow) + var(--brand-line)) 50%
   );
 }
 .brand-segment:first-of-type:last-child::before {
@@ -93,6 +100,39 @@ export const HEADER_CSS = `
 }
 .brand-segment:not(:first-of-type):last-child::before {
   clip-path: polygon(
+    var(--brand-line) 0,
+    calc(100% - var(--brand-arrow)) 0,
+    100% 50%,
+    calc(100% - var(--brand-arrow)) 100%,
+    var(--brand-line) 100%,
+    calc(var(--brand-arrow) + var(--brand-line)) 50%
+  );
+}
+.brand-segment:hover::before,
+.brand-segment:focus-within::before {
+  background: color-mix(in srgb, var(--brand-foreground) 12%, var(--brand-background));
+}
+.brand-segment-border {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(var(--brand-border), var(--brand-border)) bottom / 100% 1px no-repeat;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+}
+.brand-segment:first-of-type:not(:last-child) > .brand-segment-border,
+.brand-segment:first-of-type:last-child > .brand-segment-border {
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--brand-arrow)) 0,
+    100% 50%,
+    calc(100% - var(--brand-arrow)) 100%,
+    0 100%
+  );
+}
+.brand-segment:not(:first-of-type):not(:last-child) > .brand-segment-border,
+.brand-segment:not(:first-of-type):last-child > .brand-segment-border {
+  clip-path: polygon(
     0 0,
     calc(100% - var(--brand-arrow)) 0,
     100% 50%,
@@ -100,10 +140,6 @@ export const HEADER_CSS = `
     0 100%,
     var(--brand-arrow) 50%
   );
-}
-.brand-segment:hover::before,
-.brand-segment:focus-within::before {
-  background: color-mix(in srgb, var(--brand-foreground) 12%, var(--brand-background));
 }
 .brand-segment:hover .kamon-cutout,
 .brand-segment:focus-within .kamon-cutout {
@@ -113,18 +149,19 @@ export const HEADER_CSS = `
   content: "";
   position: absolute;
   top: 0;
-  right: 0;
-  width: var(--brand-arrow);
+  right: calc(var(--brand-line) * -1);
+  z-index: 1;
+  width: calc(var(--brand-arrow) + var(--brand-line));
   height: 100%;
   background: var(--brand-muted);
   pointer-events: none;
   clip-path: polygon(
     0 0,
-    1.5px 0,
+    3px 0,
     100% 50%,
-    1.5px 100%,
+    3px 100%,
     0 100%,
-    calc(100% - 1.5px) 50%
+    calc(100% - 3px) 50%
   );
 }
 .brand-icon {
@@ -155,7 +192,7 @@ export const HEADER_CSS = `
 }
 .brand-type {
   position: relative;
-  z-index: 1;
+  z-index: 2;
 }
 .brand-type-button {
   display: inline-flex;
@@ -260,7 +297,7 @@ export const HEADER_CSS = `
   display: flex;
   align-items: center;
   margin: 0;
-  min-height: calc(var(--brand-bar-height) - 1px);
+  min-height: var(--brand-bar-height);
   padding: 0 0.7rem;
   color: var(--brand-muted);
   font-size: 0.88rem;

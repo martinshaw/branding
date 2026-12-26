@@ -145,10 +145,12 @@ export class MartinBrandHeader extends ElementBase {
       <style>${HEADER_CSS}</style>
       <header class="brand-header" style="${style}" aria-busy="${!this.#menu && !this.#error}" data-font-pending="${this.#fontReady ? "false" : "true"}">
         <div class="brand-segment">
+          <span class="brand-segment-border" aria-hidden="true"></span>
           <span class="brand-icon" aria-hidden="true">${KAMON_SVG}</span>
           <a class="brand-name" href="${escapeAttr(brandHref)}">${escapeText(brandName)}</a>
         </div>
         <div class="brand-segment brand-type">
+          <span class="brand-segment-border" aria-hidden="true"></span>
           <button type="button" class="brand-type-button" aria-expanded="${this.#open}" aria-haspopup="menu">
             ${escapeText(siteType)}
           </button>
@@ -157,6 +159,7 @@ export class MartinBrandHeader extends ElementBase {
           </ul>
         </div>
         <div class="brand-segment">
+          <span class="brand-segment-border" aria-hidden="true"></span>
           <a class="brand-site" href="${escapeAttr(siteHref)}">${escapeText(siteName)}</a>
         </div>
       </header>

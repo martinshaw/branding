@@ -101,6 +101,7 @@ export function BrandHeader({
     >
       <style>{HEADER_CSS}</style>
       <div className="brand-segment">
+        <span className="brand-segment-border" aria-hidden="true" />
         <span
           className="brand-icon"
           aria-hidden="true"
@@ -111,6 +112,7 @@ export function BrandHeader({
         </a>
       </div>
       <div className="brand-segment brand-type">
+        <span className="brand-segment-border" aria-hidden="true" />
         <button
           type="button"
           className="brand-type-button"
@@ -132,6 +134,7 @@ export function BrandHeader({
         </ul>
       </div>
       <div className="brand-segment">
+        <span className="brand-segment-border" aria-hidden="true" />
         <a className="brand-site" href={siteHref}>
           {siteName}
         </a>
