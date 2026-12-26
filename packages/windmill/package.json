@@ -1,0 +1,15 @@
+{
+  "name": "@martinshaw/windmill",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node ./build.mjs",
+    "fixture": "node ./fixture-server.mjs",
+    "test": "node --test ./test/resolve.test.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@martinshaw/header-core": "workspace:*"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "branding",
+  "private": true,
+  "description": "Martin Shaw identity header: Windmill schema, React package, and web component.",
+  "scripts": {
+    "build": "pnpm --filter @martinshaw/header-core build && pnpm --filter @martinshaw/windmill build && pnpm --filter @martinshaw/header-react build && pnpm --filter @martinshaw/header-element build && pnpm --filter @martinshaw/example-react build && pnpm --filter @martinshaw/example-html build",
+    "dev:fixture": "pnpm --filter @martinshaw/windmill fixture",
+    "dev:react": "pnpm --filter @martinshaw/example-react dev",
+    "dev:html": "pnpm --filter @martinshaw/example-html dev",
+    "dev": "pnpm build && concurrently -k -n fixture,react,html \"pnpm dev:fixture\" \"pnpm dev:react\" \"pnpm dev:html\"",
+    "test": "pnpm --filter @martinshaw/windmill test && pnpm --filter @martinshaw/header-react test && pnpm --filter @martinshaw/header-element test",
+    "typecheck": "pnpm --filter @martinshaw/header-core build && pnpm -r typecheck"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "concurrently": "^9.1.2",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.7.2"
+  }
+}

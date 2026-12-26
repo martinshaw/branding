@@ -1,0 +1,25 @@
+{
+  "name": "@martinshaw/header-element",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./browser": "./dist/header-element.js"
+  },
+  "files": ["dist"],
+  "scripts": {
+    "build": "node ./build.mjs",
+    "test": "node --test ./test/exports.test.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@martinshaw/header-core": "workspace:*"
+  }
+}

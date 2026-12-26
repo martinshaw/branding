@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HTML header example</title>
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <martin-brand-header site="example-html" schema-url="http://127.0.0.1:8787/schema"></martin-brand-header>
+    <main>
+      <h1>HTML header example</h1>
+      <p>
+        This site depends on <code>@martinshaw/header-element</code>. The header loads its schema on
+        page load. Click the site type to open the menu, and the site name to return to this site.
+      </p>
+      <button type="button" id="palette-toggle">Override palette</button>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

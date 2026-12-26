@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.env
+*.log
+.DS_Store
+.playwright-mcp/
+coverage/
+packages/example-react/dist/
+packages/example-html/dist/
+packages/windmill/dist/
