@@ -37,6 +37,14 @@ export const HEADER_CSS = `
 .brand-segment:not(:last-child) {
   padding-right: 1.15rem;
 }
+.brand-segment:hover,
+.brand-segment:focus-within {
+  background: color-mix(in srgb, var(--brand-foreground) 12%, var(--brand-background));
+}
+.brand-segment:hover .kamon-cutout,
+.brand-segment:focus-within .kamon-cutout {
+  fill: color-mix(in srgb, var(--brand-foreground) 12%, var(--brand-background));
+}
 .brand-segment:not(:last-child)::before,
 .brand-segment:not(:last-child)::after {
   content: "";
