@@ -6,7 +6,10 @@ export function readBrandSchemaUrl(rootDir) {
     return process.env.BRAND_SCHEMA_URL.trim();
   }
 
-  const envPath = resolve(rootDir, ".env");
+  return readEnvFile(resolve(rootDir, ".env")) || readEnvFile(resolve(rootDir, ".env.example"));
+}
+
+function readEnvFile(envPath) {
   if (!existsSync(envPath)) {
     return "";
   }

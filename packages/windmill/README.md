@@ -9,4 +9,4 @@ The route should pass query parameters through to `main`:
 
 Put the public route URL in the monorepo root `.env` as `BRAND_SCHEMA_URL`.
 
-Local development uses `pnpm --filter @martinshaw/windmill fixture`, which serves the same schema at `http://127.0.0.1:49214/schema`.
+Local development uses `pnpm --filter @martinshaw/windmill fixture`, which serves the same schema at `http://127.0.0.1:8787/schema`. Put the browser-facing address in the root `.env` as `BRAND_SCHEMA_URL`. With the fixture port forwarded to 49214, that value is `http://127.0.0.1:49214/schema`.

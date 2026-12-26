@@ -12,14 +12,15 @@ Martin Shaw identity header, shared by the React sites and the plain HTML sites.
 
 ## Schema URL
 
-Copy `.env.example` to `.env` and set `BRAND_SCHEMA_URL` to the public Windmill HTTP route. The header packages embed that URL at build time.
+Copy `.env.example` to `.env` and set `BRAND_SCHEMA_URL` to the address the browser should request. The header packages embed that URL at build time.
 
-Until the route exists, the example sites call the local fixture at `http://127.0.0.1:49214/schema`.
+The local fixture listens on `http://127.0.0.1:8787/schema`. The example `.env` requests `http://127.0.0.1:49214/schema`, which is the forwarded address for that fixture.
 
 ## Develop
 
 ```bash
 pnpm install
+cp .env.example .env
 pnpm build
 pnpm dev:fixture
 pnpm dev:react

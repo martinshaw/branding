@@ -1,8 +1,6 @@
 import { useState } from "react";
 import { BrandHeader, type PaletteOverride } from "@martinshaw/header-react";
 
-const SCHEMA_URL = "http://127.0.0.1:49214/schema";
-
 const OVERRIDE: PaletteOverride = {
   background: "#2b1d14",
   foreground: "#f8efe6",
@@ -16,7 +14,7 @@ export function App() {
 
   return (
     <div className="page">
-      <BrandHeader site="example-react" schemaUrl={SCHEMA_URL} palette={override ? OVERRIDE : undefined} />
+      <BrandHeader site="example-react" palette={override ? OVERRIDE : undefined} />
       <main>
         <h1>React header example</h1>
         <p>
