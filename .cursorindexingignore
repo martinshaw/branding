@@ -1,0 +1,13 @@
+# Leave these readable, but keep them out of codebase indexing and search.
+
+dist/
+**/dist/
+node_modules/
+**/node_modules/
+coverage/
+.playwright-mcp/
+.vite/
+**/.vite/
+pnpm-lock.yaml
+*.tsbuildinfo
+*.map

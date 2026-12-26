@@ -1,0 +1,18 @@
+# Keep agent file reads on source. Terminal commands can still inspect ignored paths.
+
+node_modules/
+**/node_modules/
+dist/
+**/dist/
+coverage/
+.playwright-mcp/
+.vite/
+**/.vite/
+
+.env
+.env.*
+!.env.example
+
+*.log
+*.tsbuildinfo
+.DS_Store

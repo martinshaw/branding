@@ -2,8 +2,10 @@ node_modules/
 dist/
 .env
 *.log
+*.tsbuildinfo
 .DS_Store
 .playwright-mcp/
+.vite/
 coverage/
 packages/example-react/dist/
 packages/example-html/dist/
