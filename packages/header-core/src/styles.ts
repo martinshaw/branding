@@ -13,7 +13,7 @@ export const HEADER_CSS = `
   display: flex;
   align-items: stretch;
   min-height: 2.35rem;
-  padding: 0 0.7rem 0 0.45rem;
+  padding: 0 1rem 0 0.85rem;
   background: var(--brand-background);
   color: var(--brand-foreground);
   border-bottom: 1px solid var(--brand-border);
@@ -27,15 +27,15 @@ export const HEADER_CSS = `
   position: relative;
   display: flex;
   align-items: center;
-  gap: 0.4rem;
+  gap: 0.55rem;
   min-height: 2.35rem;
-  padding: 0.2rem 0.85rem 0.2rem 0.55rem;
+  padding: 0.2rem 1.15rem 0.2rem 0.9rem;
 }
 .brand-segment + .brand-segment {
-  padding-left: 0.95rem;
+  padding-left: 1.3rem;
 }
 .brand-segment:not(:last-child) {
-  padding-right: 1.15rem;
+  padding-right: 1.5rem;
 }
 .brand-segment:hover,
 .brand-segment:focus-within {
@@ -141,7 +141,7 @@ export const HEADER_CSS = `
 }
 .brand-menu a {
   display: block;
-  padding: 0.32rem 0.7rem;
+  padding: 0.32rem 0.95rem;
   color: inherit;
   text-decoration: none;
   font-size: 0.88rem;
@@ -159,14 +159,15 @@ export const HEADER_CSS = `
   display: flex;
   align-items: center;
   margin: 0;
-  padding: 0 0.4rem;
+  padding: 0 0.7rem;
   color: var(--brand-muted);
   font-size: 0.88rem;
 }
 @media (max-width: 640px) {
   .brand-header {
     flex-wrap: wrap;
-    padding-right: 0.4rem;
+    padding-left: 0.65rem;
+    padding-right: 0.65rem;
   }
   .brand-segment {
     min-height: 2.1rem;
