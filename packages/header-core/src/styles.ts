@@ -16,10 +16,11 @@ export const HEADER_CSS = `
   visibility: hidden;
 }
 .brand-header {
+  --brand-bar-height: 2.35rem;
   box-sizing: border-box;
   display: flex;
   align-items: stretch;
-  min-height: 2.35rem;
+  min-height: var(--brand-bar-height);
   padding: 0 1rem 0 0.85rem;
   background: var(--brand-background);
   color: var(--brand-foreground);
@@ -37,7 +38,7 @@ export const HEADER_CSS = `
   display: flex;
   align-items: center;
   gap: 0.55rem;
-  min-height: 2.35rem;
+  min-height: calc(var(--brand-bar-height) - 1px);
   padding: 0.2rem 1.15rem 0.2rem 0.9rem;
 }
 .brand-segment + .brand-segment {
@@ -198,6 +199,7 @@ export const HEADER_CSS = `
   display: flex;
   align-items: center;
   margin: 0;
+  min-height: calc(var(--brand-bar-height) - 1px);
   padding: 0 0.7rem;
   color: var(--brand-muted);
   font-size: 0.88rem;
@@ -207,9 +209,6 @@ export const HEADER_CSS = `
     flex-wrap: wrap;
     padding-left: 0.65rem;
     padding-right: 0.65rem;
-  }
-  .brand-segment {
-    min-height: 2.1rem;
   }
   .brand-name,
   .brand-site,
