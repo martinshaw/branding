@@ -223,17 +223,42 @@ export const HEADER_CSS = `
 }
 .brand-menu {
   position: absolute;
-  top: calc(100% + 0.2rem);
-  left: 0.35rem;
+  top: calc(100% + 0.5rem);
+  left: 50%;
   z-index: 20;
   min-width: 9.5rem;
   margin: 0;
-  padding: 0.2rem 0;
+  padding: 0.28rem 0;
   list-style: none;
   background: var(--brand-background);
   color: var(--brand-foreground);
   border: 1px solid var(--brand-border);
+  border-radius: 0.3rem;
   box-shadow: 0 8px 18px rgb(0 0 0 / 0.16);
+  text-align: center;
+  transform: translateX(-50%);
+}
+.brand-menu::before,
+.brand-menu::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+.brand-menu::before {
+  bottom: calc(100% + 1px);
+  width: 0.78rem;
+  height: 0.4rem;
+  background: var(--brand-border);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+.brand-menu::after {
+  bottom: 100%;
+  width: 0.62rem;
+  height: 0.32rem;
+  background: var(--brand-background);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
 }
 .brand-menu[hidden] {
   display: none;
@@ -244,6 +269,15 @@ export const HEADER_CSS = `
   color: inherit;
   text-decoration: none;
   font-size: 0.88rem;
+  text-align: center;
+}
+.brand-menu > li:first-child > a,
+.brand-menu > li:first-child > .brand-menu-status {
+  border-radius: 0.24rem 0.24rem 0 0;
+}
+.brand-menu > li:last-child > a,
+.brand-menu > li:last-child > .brand-menu-status {
+  border-radius: 0 0 0.24rem 0.24rem;
 }
 .brand-menu a:hover,
 .brand-menu a:focus-visible,
@@ -268,7 +302,9 @@ export const HEADER_CSS = `
   background: var(--brand-background);
   color: var(--brand-foreground);
   border: 1px solid var(--brand-border);
+  border-radius: 0.3rem;
   box-shadow: 0 8px 18px rgb(0 0 0 / 0.16);
+  text-align: center;
 }
 .brand-menu > li:hover > .brand-submenu,
 .brand-menu > li:focus-within > .brand-submenu,
@@ -282,12 +318,14 @@ export const HEADER_CSS = `
   color: inherit;
   text-decoration: none;
   font-size: 0.88rem;
+  text-align: center;
 }
 .brand-menu-status {
   display: block;
   padding: 0.32rem 0.95rem;
   color: var(--brand-muted);
   font-size: 0.88rem;
+  text-align: center;
 }
 .brand-site {
   font-size: 0.92rem;
