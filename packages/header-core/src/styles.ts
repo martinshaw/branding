@@ -21,10 +21,11 @@ export const HEADER_CSS = `
   display: flex;
   align-items: stretch;
   min-height: var(--brand-bar-height);
-  padding: 0 1rem 0 0.85rem;
-  background: var(--brand-background);
+  width: max-content;
+  max-width: 100%;
+  padding: 0;
+  background: transparent;
   color: var(--brand-foreground);
-  border-bottom: 1px solid var(--brand-border);
 }
 .brand-header *,
 .brand-header *::before,
@@ -45,7 +46,11 @@ export const HEADER_CSS = `
   margin-left: calc(var(--brand-arrow) * -1);
   padding-left: calc(1.3rem + var(--brand-arrow));
 }
-.brand-segment:not(:last-child) {
+.brand-segment:first-of-type {
+  padding-left: 0.85rem;
+}
+.brand-segment:not(:last-child),
+.brand-segment:last-child {
   padding-right: calc(1.15rem + var(--brand-arrow));
 }
 .brand-segment::before {
@@ -53,7 +58,8 @@ export const HEADER_CSS = `
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: transparent;
+  background: var(--brand-background);
+  border-bottom: 1px solid var(--brand-border);
   pointer-events: none;
   clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
 }
@@ -76,8 +82,24 @@ export const HEADER_CSS = `
     var(--brand-arrow) 50%
   );
 }
+.brand-segment:first-of-type:last-child::before {
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--brand-arrow)) 0,
+    100% 50%,
+    calc(100% - var(--brand-arrow)) 100%,
+    0 100%
+  );
+}
 .brand-segment:not(:first-of-type):last-child::before {
-  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, var(--brand-arrow) 50%);
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--brand-arrow)) 0,
+    100% 50%,
+    calc(100% - var(--brand-arrow)) 100%,
+    0 100%,
+    var(--brand-arrow) 50%
+  );
 }
 .brand-segment:hover::before,
 .brand-segment:focus-within::before {
@@ -246,8 +268,9 @@ export const HEADER_CSS = `
 @media (max-width: 640px) {
   .brand-header {
     flex-wrap: wrap;
+  }
+  .brand-segment:first-of-type {
     padding-left: 0.65rem;
-    padding-right: 0.65rem;
   }
   .brand-name,
   .brand-site,
