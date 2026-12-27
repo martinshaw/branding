@@ -86,7 +86,7 @@ export const HEADER_CSS = `
   padding-left: calc(1.3rem + var(--brand-arrow));
 }
 .brand-segment:first-of-type {
-  padding-left: calc(0.75rem - 19px + var(--brand-kamon-size) + 0.55rem);
+  padding-left: calc(0.75rem - 19px + var(--brand-kamon-size) + 1rem);
 }
 .brand-segment:not(:last-child),
 .brand-segment:last-child {
@@ -427,7 +427,7 @@ export const HEADER_CSS = `
     flex-wrap: wrap;
   }
   .brand-segment:first-of-type {
-    padding-left: calc(0.6rem - 19px + var(--brand-kamon-size) + 0.45rem);
+    padding-left: calc(0.6rem - 19px + var(--brand-kamon-size) + 0.85rem);
   }
   .brand-icon,
   .brand-segment > .brand-name::after {
