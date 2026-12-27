@@ -28,16 +28,17 @@ test("schema uses homepage section headings and their listings", () => {
 
   assert.deepEqual(
     menu.map((item) => item.label),
-    ["Recent", "Complete Open-Source Packages & Projects", "Work", "Contact"],
+    ["Recent", "Open-Source", "Work", "Contact"],
   );
   assert.equal(menu[0].href, "https://martinshaw.github.io/#recent");
   assert.deepEqual(menu[0].items, [
     { label: "laravel-go-tenancy", href: "https://github.com/martinshaw/laravel-go-tenancy" },
   ]);
-  assert.deepEqual(menu[2].items, [
-    { label: "Wealth at Work", href: "https://martinshaw.github.io/#work" },
-    { label: "Linux Essentials", href: "https://martinshaw.github.io/#work" },
+  assert.deepEqual(menu[1].items, [
+    { label: "decomposer", href: "https://github.com/martinshaw/decomposer" },
   ]);
+  assert.equal(menu[2].href, "https://martinshaw.github.io/#work");
+  assert.equal(menu[2].items, undefined);
   assert.deepEqual(menu[3].items, [
     { label: "Email", href: "mailto:hello@martinshaw.co" },
     { label: "CV View", href: "https://martinshaw.github.io/Martin%20Shaw%20-%20Curriculum%20Vitae.pdf" },

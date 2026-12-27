@@ -18,12 +18,13 @@ export function menuFromHomepage(html: string, baseUrl = HOMEPAGE_URL): MenuItem
     const heading = section[2].match(/<h2\b[^>]*>([\s\S]*?)<\/h2>/);
     if (!heading) continue;
 
-    const label = textContent(heading[1]);
-    if (!label) continue;
+    const headingLabel = textContent(heading[1]);
+    if (!headingLabel) continue;
 
     const id = attribute(section[1], "id");
+    const label = id === "usable" ? "Open-Source" : headingLabel;
     const href = id ? new URL(`#${id}`, baseUrl).toString() : baseUrl;
-    const items = listingsFromSection(section[2], href, baseUrl);
+    const items = id === "work" ? [] : listingsFromSection(section[2], href, baseUrl);
     menu.push(items.length ? { label, href, items } : { label, href });
   }
 
