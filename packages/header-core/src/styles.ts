@@ -20,15 +20,26 @@ export const HEADER_CSS = `
   --brand-kamon-size: 3.5rem;
   --brand-kamon-overflow: max(0px, calc((var(--brand-kamon-size) - var(--brand-bar-height)) / 2));
   box-sizing: border-box;
+  position: relative;
   display: flex;
   align-items: stretch;
   min-height: var(--brand-bar-height);
-  width: max-content;
-  max-width: 100%;
+  width: 100%;
   padding: var(--brand-kamon-overflow) 0;
   background: transparent;
   color: var(--brand-foreground);
   overflow: visible;
+}
+.brand-header::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  left: 0;
+  right: 0;
+  top: var(--brand-kamon-overflow);
+  bottom: var(--brand-kamon-overflow);
+  background: var(--brand-background);
+  pointer-events: none;
 }
 .brand-header *,
 .brand-header *::before,
