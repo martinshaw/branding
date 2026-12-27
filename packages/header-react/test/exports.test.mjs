@@ -12,5 +12,6 @@ test("react package emits ESM and CJS builds", async () => {
   assert.equal(typeof cjs.BrandHeader, "function");
   assert.match(readFileSync(new URL("../dist/index.d.ts", import.meta.url), "utf8"), /BrandHeader/);
   assert.match(readFileSync(new URL("../dist/index.js", import.meta.url), "utf8"), /Source Sans 3/);
+  assert.match(readFileSync(new URL("../dist/index.js", import.meta.url), "utf8"), /Perfectly Nineties/);
   assert.match(readFileSync(new URL("../dist/index.js", import.meta.url), "utf8"), /font-display:block/);
 });

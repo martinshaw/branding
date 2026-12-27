@@ -14,7 +14,7 @@ Martin Shaw identity header, shared by the React sites and the plain HTML sites.
 
 Copy `.env.example` to `.env` and set `BRAND_SCHEMA_URL` to the address the browser should request. The header packages embed that URL at build time.
 
-The header embeds Source Sans 3, the current release of Source Sans Pro, and keeps header text hidden until that font is ready so the labels do not flash in a fallback face. Example pages declare the same font in the document head, with `font-display: block`, so body text waits for the embedded face instead of swapping from a fallback. A consuming page can link `@martinshaw/header-core/fonts.css` before first paint when its own text should use the same face.
+The header embeds Source Sans 3, the current release of Source Sans Pro, and Perfectly Nineties Regular for the brand name. Header text stays hidden until those fonts are ready so the labels do not flash in a fallback face. Example pages declare the same font in the document head, with `font-display: block`, so body text waits for the embedded face instead of swapping from a fallback. A consuming page can link `@martinshaw/header-core/fonts.css` before first paint when its own text should use the same face.
 
 Pass the brand name, current site type, current site name, and palette from the consuming app. The React header takes those as props, and the web component takes them as attributes. The header shows them immediately. The schema request only loads the site-type menu and its nested items.
 

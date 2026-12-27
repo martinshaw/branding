@@ -2,6 +2,7 @@ declare const __BRAND_FONT_CSS__: string | undefined;
 
 const STYLE_ID = "martin-brand-font";
 const FONT_FAMILY = "Source Sans 3";
+const BRAND_NAME_FAMILY = "Perfectly Nineties";
 
 export const BRAND_FONT_CSS =
   typeof __BRAND_FONT_CSS__ === "string" ? __BRAND_FONT_CSS__ : "";
@@ -12,7 +13,8 @@ export function brandFontReady(): boolean {
   if (typeof document === "undefined" || !document.fonts) return true;
   return (
     document.fonts.check(`400 1em "${FONT_FAMILY}"`) &&
-    document.fonts.check(`700 1em "${FONT_FAMILY}"`)
+    document.fonts.check(`700 1em "${FONT_FAMILY}"`) &&
+    document.fonts.check(`400 1em "${BRAND_NAME_FAMILY}"`)
   );
 }
 
@@ -36,6 +38,7 @@ async function loadBrandFont(): Promise<void> {
     await Promise.all([
       document.fonts.load(`400 1em "${FONT_FAMILY}"`),
       document.fonts.load(`700 1em "${FONT_FAMILY}"`),
+      document.fonts.load(`400 1em "${BRAND_NAME_FAMILY}"`),
     ]);
   } catch {
     // Leave the fallback stack in place if the embedded font cannot be decoded.

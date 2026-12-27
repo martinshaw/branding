@@ -262,7 +262,10 @@ export const HEADER_CSS = `
   cursor: pointer;
 }
 .brand-name {
-  font-size: 0.92rem;
+  font-family: "Perfectly Nineties", "Source Sans 3", serif;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 1.05rem;
   letter-spacing: 0.01em;
   white-space: nowrap;
 }
@@ -433,7 +436,9 @@ export const HEADER_CSS = `
   .brand-segment > .brand-name::after {
     left: calc(0.6rem - 19px);
   }
-  .brand-name,
+  .brand-name {
+    font-size: 0.98rem;
+  }
   .brand-site,
   .brand-type-button {
     font-size: 0.84rem;
