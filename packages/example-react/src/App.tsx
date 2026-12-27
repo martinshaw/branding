@@ -11,8 +11,8 @@ export function App() {
       <BrandHeader
         site="example-react"
         brandName="Martin Shaw"
-        siteType="Product"
-        siteName="March-ve"
+        siteType="Recent"
+        siteName="Branding Example Site"
         siteHref="/"
         palette={selected.palette}
       />
