@@ -3,7 +3,7 @@ import { resolveHeaderSchema } from "./dist/catalog.js";
 
 const port = Number(process.env.FIXTURE_PORT || 8787);
 
-const server = createServer((request, response) => {
+const server = createServer(async (request, response) => {
   const url = new URL(request.url || "/", `http://${request.headers.host || "127.0.0.1"}`);
 
   response.setHeader("Access-Control-Allow-Origin", "*");
@@ -17,9 +17,14 @@ const server = createServer((request, response) => {
   }
 
   if (request.method === "GET" && url.pathname === "/schema") {
-    const schema = resolveHeaderSchema();
-    response.writeHead(200, { "Content-Type": "application/json; charset=utf-8" });
-    response.end(JSON.stringify(schema));
+    try {
+      const schema = await resolveHeaderSchema();
+      response.writeHead(200, { "Content-Type": "application/json; charset=utf-8" });
+      response.end(JSON.stringify(schema));
+    } catch (error) {
+      response.writeHead(502, { "Content-Type": "application/json; charset=utf-8" });
+      response.end(JSON.stringify({ error: error instanceof Error ? error.message : "Schema request failed." }));
+    }
     return;
   }
 

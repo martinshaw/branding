@@ -17,11 +17,11 @@ const code = bundled.outputFiles[0].text;
 writeFileSync("dist/header_schema.ts", code);
 
 await esbuild.build({
-  entryPoints: ["src/catalog.ts"],
+  entryPoints: ["src/catalog.ts", "src/homepage.ts"],
   bundle: true,
   format: "esm",
   platform: "node",
   target: "es2022",
-  outfile: "dist/catalog.js",
+  outdir: "dist",
   loader: { ".svg": "text" },
 });

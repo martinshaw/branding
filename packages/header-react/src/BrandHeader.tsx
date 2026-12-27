@@ -129,7 +129,9 @@ export function BrandHeader({
               <span className="brand-menu-status">{error ?? "Loading menu"}</span>
             </li>
           ) : (
-            menu.map((item) => <MenuBranch key={item.href} item={item} onNavigate={() => setOpen(false)} />)
+            menu.map((item) => (
+              <MenuBranch key={`${item.label}:${item.href}`} item={item} onNavigate={() => setOpen(false)} />
+            ))
           )}
         </ul>
       </div>
@@ -152,7 +154,7 @@ function MenuBranch({ item, onNavigate }: { item: MenuItem; onNavigate: () => vo
       {item.items?.length ? (
         <ul className="brand-submenu" role="menu">
           {item.items.map((child) => (
-            <MenuBranch key={child.href} item={child} onNavigate={onNavigate} />
+            <MenuBranch key={`${child.label}:${child.href}`} item={child} onNavigate={onNavigate} />
           ))}
         </ul>
       ) : null}

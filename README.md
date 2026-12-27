@@ -4,7 +4,7 @@ Martin Shaw identity header, shared by the React sites and the plain HTML sites.
 
 ## Packages
 
-- `@martinshaw/windmill` returns the site-type dropdown options and their nested menu items.
+- `@martinshaw/windmill` builds the site-type dropdown from the section headings on `https://martinshaw.github.io/`, with each section's listings as the nested menu items.
 - `@martinshaw/header-react` is the React header, built as ESM and CJS.
 - `@martinshaw/header-element` is the web component header, built as ESM and CJS.
 - `@martinshaw/example-react` is a React site that depends on the React header.

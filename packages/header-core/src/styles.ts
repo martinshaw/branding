@@ -278,6 +278,8 @@ export const HEADER_CSS = `
   left: 50%;
   z-index: 20;
   min-width: 9.5rem;
+  width: max-content;
+  max-width: calc(100vw - 1.5rem);
   margin: 0;
   padding: 0.28rem 0;
   list-style: none;
@@ -321,6 +323,7 @@ export const HEADER_CSS = `
   text-decoration: none;
   font-size: 0.88rem;
   text-align: center;
+  white-space: nowrap;
 }
 .brand-menu > li:first-child > a,
 .brand-menu > li:first-child > .brand-menu-status {
@@ -347,6 +350,8 @@ export const HEADER_CSS = `
   left: calc(100% - 1px);
   z-index: 21;
   min-width: 9.5rem;
+  width: max-content;
+  max-width: calc(100vw - 1.5rem);
   margin: 0;
   padding: 0.2rem 0;
   list-style: none;
@@ -370,6 +375,7 @@ export const HEADER_CSS = `
   text-decoration: none;
   font-size: 0.88rem;
   text-align: center;
+  white-space: nowrap;
 }
 .brand-menu-status {
   display: block;
@@ -406,6 +412,20 @@ export const HEADER_CSS = `
   .brand-site,
   .brand-type-button {
     font-size: 0.84rem;
+  }
+  .brand-menu a,
+  .brand-submenu a {
+    white-space: normal;
+  }
+  .brand-submenu {
+    position: static;
+    left: auto;
+    width: auto;
+    max-width: none;
+    box-shadow: none;
+    border-left: 0;
+    border-right: 0;
+    border-radius: 0;
   }
 }
 `;

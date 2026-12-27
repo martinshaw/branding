@@ -1,19 +1,46 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { resolveHeaderSchema } from "../dist/catalog.js";
+import { menuFromHomepage } from "../dist/homepage.js";
 
-test("schema returns site type options and nested menu items", () => {
-  const schema = resolveHeaderSchema();
+const HOMEPAGE = `<!DOCTYPE html><html><body><main>
+<section class="hero"><h1>Martin Shaw</h1></section>
+<section id="recent"><h2>Recent</h2>
+  <article><h3 class="project__name"><a href="https://github.com/martinshaw/laravel-go-tenancy">laravel-go-tenancy</a></h3></article>
+</section>
+<section id="usable"><h2>Complete Open-Source Packages &amp; Projects</h2>
+  <article><h3 class="project__name"><a href="https://github.com/martinshaw/decomposer">decomposer</a></h3></article>
+</section>
+<section id="work"><h2>Work</h2>
+  <article><h3 class="role__org">Wealth at Work</h3></article>
+  <h3 class="section__subtitle">Education</h3>
+  <article><h4 class="role__org role__org--small">Linux Essentials</h4></article>
+</section>
+<section id="contact"><h2>Contact</h2>
+  <ul>
+    <li><span class="contact__label">Email</span><a href="mailto:hello@martinshaw.co">hello@martinshaw.co</a></li>
+    <li><span class="contact__label">CV</span><a href="/Martin Shaw - Curriculum Vitae.pdf">View</a><a href="/Martin Shaw - Curriculum Vitae.pdf" download>Download</a></li>
+  </ul>
+</section>
+</main></body></html>`;
+
+test("schema uses homepage section headings and their listings", () => {
+  const menu = menuFromHomepage(HOMEPAGE);
+
   assert.deepEqual(
-    schema.menu.map((item) => item.label),
-    ["Open Source", "Products", "Ideas", "Work"],
+    menu.map((item) => item.label),
+    ["Recent", "Complete Open-Source Packages & Projects", "Work", "Contact"],
   );
-  assert.equal(schema.menu.find((item) => item.label === "Ideas")?.href, "https://martinshaw.co/Ideas");
-  assert.equal(schema.menu.find((item) => item.label === "Work")?.href, "https://martinshaw.co/Work");
-  assert.deepEqual(schema.menu.find((item) => item.label === "Products")?.items, [
-    { label: "March-ve", href: "https://martinshaw.co/products/marchive" },
+  assert.equal(menu[0].href, "https://martinshaw.github.io/#recent");
+  assert.deepEqual(menu[0].items, [
+    { label: "laravel-go-tenancy", href: "https://github.com/martinshaw/laravel-go-tenancy" },
   ]);
-  assert.equal(schema.brandName, undefined);
-  assert.equal(schema.siteType, undefined);
-  assert.equal(schema.siteName, undefined);
+  assert.deepEqual(menu[2].items, [
+    { label: "Wealth at Work", href: "https://martinshaw.github.io/#work" },
+    { label: "Linux Essentials", href: "https://martinshaw.github.io/#work" },
+  ]);
+  assert.deepEqual(menu[3].items, [
+    { label: "Email", href: "mailto:hello@martinshaw.co" },
+    { label: "CV View", href: "https://martinshaw.github.io/Martin%20Shaw%20-%20Curriculum%20Vitae.pdf" },
+    { label: "CV Download", href: "https://martinshaw.github.io/Martin%20Shaw%20-%20Curriculum%20Vitae.pdf" },
+  ]);
 });

@@ -2,7 +2,7 @@
 
 Deploy `dist/header_schema.ts` as a TypeScript script, then expose it with an HTTP route so browsers can call it without a token.
 
-The route returns the site-type dropdown options and their nested menu items. The consuming app already knows the brand name, current site type, and current site name.
+The route reads the homepage of `https://martinshaw.github.io/`. Each section heading becomes a site-type dropdown option, and the listings in that section become its nested menu items. The consuming app already knows the brand name, current site type, and current site name.
 
 Put the public route URL in the monorepo root `.env` as `BRAND_SCHEMA_URL`.
 
