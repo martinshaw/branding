@@ -146,9 +146,16 @@ export function BrandHeader({
 }
 
 function MenuBranch({ item, onNavigate }: { item: MenuItem; onNavigate: () => void }) {
+  const hasChildren = Boolean(item.items?.length);
   return (
     <li role="none">
-      <a role="menuitem" href={item.href} onClick={onNavigate}>
+      <a
+        role="menuitem"
+        href={item.href}
+        className={hasChildren ? "brand-menu-branch" : undefined}
+        aria-haspopup={hasChildren ? "menu" : undefined}
+        onClick={onNavigate}
+      >
         {item.label}
       </a>
       {item.items?.length ? (

@@ -345,6 +345,7 @@ export const HEADER_CSS = `
   display: none;
 }
 .brand-menu a {
+  position: relative;
   display: block;
   padding: 0.32rem 0.95rem;
   color: inherit;
@@ -397,6 +398,7 @@ export const HEADER_CSS = `
   display: block;
 }
 .brand-submenu a {
+  position: relative;
   display: block;
   padding: 0.32rem 0.95rem;
   color: inherit;
@@ -404,6 +406,23 @@ export const HEADER_CSS = `
   font-size: 0.88rem;
   text-align: center;
   white-space: nowrap;
+}
+.brand-menu-branch {
+  padding-left: 1.2rem;
+  padding-right: 1.2rem;
+}
+.brand-menu-branch::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 0.46rem;
+  width: 0.28rem;
+  height: 0.28rem;
+  border-top: 1px solid var(--brand-muted);
+  border-right: 1px solid var(--brand-muted);
+  transform: translateY(-58%) rotate(45deg);
+  opacity: 0.72;
+  pointer-events: none;
 }
 .brand-menu-status {
   display: block;

@@ -173,10 +173,12 @@ export class MartinBrandHeader extends ElementBase {
 }
 
 function renderMenuItem(item: MenuItem): string {
-  const nested = item.items?.length
-    ? `<ul class="brand-submenu" role="menu">${item.items.map((child) => renderMenuItem(child)).join("")}</ul>`
+  const hasChildren = Boolean(item.items?.length);
+  const nested = hasChildren
+    ? `<ul class="brand-submenu" role="menu">${item.items?.map((child) => renderMenuItem(child)).join("")}</ul>`
     : "";
-  return `<li role="none"><a role="menuitem" href="${escapeAttr(item.href)}">${escapeText(item.label)}</a>${nested}</li>`;
+  const branch = hasChildren ? ` class="brand-menu-branch" aria-haspopup="menu"` : "";
+  return `<li role="none"><a role="menuitem" href="${escapeAttr(item.href)}"${branch}>${escapeText(item.label)}</a>${nested}</li>`;
 }
 
 function escapeText(value: string): string {
