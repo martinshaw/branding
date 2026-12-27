@@ -48,6 +48,7 @@ export const HEADER_CSS = `
 .brand-segment {
   --brand-arrow: 0.7rem;
   --brand-line: 1px;
+  --brand-stroke: 1.5px;
   position: relative;
   isolation: isolate;
   display: flex;
@@ -74,7 +75,7 @@ export const HEADER_CSS = `
   padding-left: calc(1.3rem + var(--brand-arrow));
 }
 .brand-segment:first-of-type {
-  padding-left: calc(0.75rem - 15px + var(--brand-kamon-size) + 0.55rem);
+  padding-left: calc(0.75rem - 19px + var(--brand-kamon-size) + 0.55rem);
 }
 .brand-segment:not(:last-child),
 .brand-segment:last-child {
@@ -172,17 +173,17 @@ export const HEADER_CSS = `
   pointer-events: none;
   clip-path: polygon(
     0 0,
-    3px 0,
+    var(--brand-stroke) 0,
     100% 50%,
-    3px 100%,
+    var(--brand-stroke) 100%,
     0 100%,
-    calc(100% - 3px) 50%
+    calc(100% - var(--brand-stroke)) 50%
   );
 }
 .brand-icon {
   position: absolute;
   top: 50%;
-  left: calc(0.75rem - 15px);
+  left: calc(0.75rem - 19px);
   z-index: 3;
   width: var(--brand-kamon-size);
   height: var(--brand-bar-height);
@@ -243,7 +244,7 @@ export const HEADER_CSS = `
   content: "";
   position: absolute;
   top: 0;
-  left: calc(0.75rem - 15px);
+  left: calc(0.75rem - 19px);
   z-index: 2;
   width: var(--brand-kamon-size);
   height: var(--brand-bar-height);
@@ -415,11 +416,11 @@ export const HEADER_CSS = `
     flex-wrap: wrap;
   }
   .brand-segment:first-of-type {
-    padding-left: calc(0.6rem - 15px + var(--brand-kamon-size) + 0.45rem);
+    padding-left: calc(0.6rem - 19px + var(--brand-kamon-size) + 0.45rem);
   }
   .brand-icon,
   .brand-segment > .brand-name::after {
-    left: calc(0.6rem - 15px);
+    left: calc(0.6rem - 19px);
   }
   .brand-name,
   .brand-site,
