@@ -17,15 +17,18 @@ export const HEADER_CSS = `
 }
 .brand-header {
   --brand-bar-height: 38px;
+  --brand-kamon-size: 3.5rem;
+  --brand-kamon-overflow: max(0px, calc((var(--brand-kamon-size) - var(--brand-bar-height)) / 2));
   box-sizing: border-box;
   display: flex;
   align-items: stretch;
   min-height: var(--brand-bar-height);
   width: max-content;
   max-width: 100%;
-  padding: 0;
+  padding: var(--brand-kamon-overflow) 0;
   background: transparent;
   color: var(--brand-foreground);
+  overflow: visible;
 }
 .brand-header *,
 .brand-header *::before,
@@ -43,6 +46,12 @@ export const HEADER_CSS = `
   min-height: var(--brand-bar-height);
   padding: 0.2rem 1.15rem 0.2rem 0.9rem;
   z-index: 1;
+  pointer-events: none;
+}
+.brand-segment > a,
+.brand-segment > button,
+.brand-segment .brand-menu {
+  pointer-events: auto;
 }
 .brand-segment:nth-of-type(2) {
   z-index: 2;
@@ -55,7 +64,7 @@ export const HEADER_CSS = `
   padding-left: calc(1.3rem + var(--brand-arrow));
 }
 .brand-segment:first-of-type {
-  padding-left: 0.85rem;
+  padding-left: calc(0.75rem + var(--brand-kamon-size) + 0.55rem);
 }
 .brand-segment:not(:last-child),
 .brand-segment:last-child {
@@ -141,10 +150,6 @@ export const HEADER_CSS = `
     var(--brand-arrow) 50%
   );
 }
-.brand-segment:hover .kamon-cutout,
-.brand-segment:focus-within .kamon-cutout {
-  fill: color-mix(in srgb, var(--brand-foreground) 12%, var(--brand-background));
-}
 .brand-segment:not(:last-child)::after {
   content: "";
   position: absolute;
@@ -165,18 +170,21 @@ export const HEADER_CSS = `
   );
 }
 .brand-icon {
-  flex: 0 0 auto;
-  width: 1.45rem;
-  height: 1.45rem;
+  position: absolute;
+  top: 50%;
+  left: 0.75rem;
+  z-index: 3;
+  width: var(--brand-kamon-size);
+  height: var(--brand-kamon-size);
   color: var(--brand-foreground);
+  pointer-events: none;
+  transform: translateY(-50%);
+  transform-origin: center;
 }
 .brand-icon svg {
   display: block;
   width: 100%;
   height: 100%;
-}
-.brand-icon .kamon-cutout {
-  fill: var(--brand-background);
 }
 .brand-name,
 .brand-site,
@@ -184,6 +192,49 @@ export const HEADER_CSS = `
   color: inherit;
   text-decoration: none;
   font: inherit;
+  cursor: pointer;
+}
+.brand-segment > .brand-name::before,
+.brand-segment > .brand-site::before,
+.brand-segment > .brand-type-button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  cursor: pointer;
+}
+.brand-segment:first-of-type > .brand-name::before {
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--brand-arrow)) 0,
+    100% 50%,
+    calc(100% - var(--brand-arrow)) 100%,
+    0 100%
+  );
+}
+.brand-segment:not(:first-of-type) > .brand-site::before,
+.brand-segment:not(:first-of-type) > .brand-type-button::before {
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--brand-arrow)) 0,
+    100% 50%,
+    calc(100% - var(--brand-arrow)) 100%,
+    0 100%,
+    var(--brand-arrow) 50%
+  );
+}
+.brand-segment > .brand-name::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0.75rem;
+  z-index: 2;
+  width: var(--brand-kamon-size);
+  height: var(--brand-kamon-size);
+  border-radius: 50%;
+  cursor: pointer;
+  transform: translateY(-50%);
+  transform-origin: center;
 }
 .brand-name {
   font-size: 0.92rem;
@@ -345,7 +396,11 @@ export const HEADER_CSS = `
     flex-wrap: wrap;
   }
   .brand-segment:first-of-type {
-    padding-left: 0.65rem;
+    padding-left: calc(0.6rem + var(--brand-kamon-size) + 0.45rem);
+  }
+  .brand-icon,
+  .brand-segment > .brand-name::after {
+    left: 0.6rem;
   }
   .brand-name,
   .brand-site,
