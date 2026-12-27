@@ -40,6 +40,17 @@ export const HEADER_CSS = `
   background: var(--brand-background);
   pointer-events: none;
 }
+.brand-header::after {
+  content: "";
+  position: absolute;
+  z-index: 4;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--brand-border);
+  pointer-events: none;
+}
 .brand-header *,
 .brand-header *::before,
 .brand-header *::after {
