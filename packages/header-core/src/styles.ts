@@ -18,14 +18,13 @@ export const HEADER_CSS = `
 .brand-header {
   --brand-bar-height: 38px;
   --brand-kamon-size: 3.5rem;
-  --brand-kamon-overflow: max(0px, calc((var(--brand-kamon-size) - var(--brand-bar-height)) / 2));
   box-sizing: border-box;
   position: relative;
   display: flex;
   align-items: stretch;
   min-height: var(--brand-bar-height);
   width: 100%;
-  padding: var(--brand-kamon-overflow) 0;
+  padding: 0;
   background: transparent;
   color: var(--brand-foreground);
   overflow: visible;
@@ -36,8 +35,8 @@ export const HEADER_CSS = `
   z-index: 0;
   left: 0;
   right: 0;
-  top: var(--brand-kamon-overflow);
-  bottom: var(--brand-kamon-overflow);
+  top: 0;
+  bottom: 0;
   background: var(--brand-background);
   pointer-events: none;
 }
@@ -75,7 +74,7 @@ export const HEADER_CSS = `
   padding-left: calc(1.3rem + var(--brand-arrow));
 }
 .brand-segment:first-of-type {
-  padding-left: calc(0.75rem + var(--brand-kamon-size) + 0.55rem);
+  padding-left: calc(0.75rem - 15px + var(--brand-kamon-size) + 0.55rem);
 }
 .brand-segment:not(:last-child),
 .brand-segment:last-child {
@@ -183,19 +182,25 @@ export const HEADER_CSS = `
 .brand-icon {
   position: absolute;
   top: 50%;
-  left: 0.75rem;
+  left: calc(0.75rem - 15px);
   z-index: 3;
   width: var(--brand-kamon-size);
-  height: var(--brand-kamon-size);
+  height: var(--brand-bar-height);
+  overflow: hidden;
   color: var(--brand-foreground);
+  opacity: 0.4;
   pointer-events: none;
   transform: translateY(-50%);
   transform-origin: center;
 }
 .brand-icon svg {
+  position: absolute;
+  top: 50%;
+  left: 0;
   display: block;
-  width: 100%;
-  height: 100%;
+  width: var(--brand-kamon-size);
+  height: var(--brand-kamon-size);
+  transform: translateY(-50%);
 }
 .brand-name,
 .brand-site,
@@ -237,15 +242,12 @@ export const HEADER_CSS = `
 .brand-segment > .brand-name::after {
   content: "";
   position: absolute;
-  top: 50%;
-  left: 0.75rem;
+  top: 0;
+  left: calc(0.75rem - 15px);
   z-index: 2;
   width: var(--brand-kamon-size);
-  height: var(--brand-kamon-size);
-  border-radius: 50%;
+  height: var(--brand-bar-height);
   cursor: pointer;
-  transform: translateY(-50%);
-  transform-origin: center;
 }
 .brand-name {
   font-size: 0.92rem;
@@ -413,11 +415,11 @@ export const HEADER_CSS = `
     flex-wrap: wrap;
   }
   .brand-segment:first-of-type {
-    padding-left: calc(0.6rem + var(--brand-kamon-size) + 0.45rem);
+    padding-left: calc(0.6rem - 15px + var(--brand-kamon-size) + 0.45rem);
   }
   .brand-icon,
   .brand-segment > .brand-name::after {
-    left: 0.6rem;
+    left: calc(0.6rem - 15px);
   }
   .brand-name,
   .brand-site,
