@@ -10,3 +10,5 @@ coverage/
 packages/example-react/dist/
 packages/example-html/dist/
 packages/windmill/dist/
+release/
+*.tgz

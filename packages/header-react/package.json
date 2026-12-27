@@ -1,6 +1,12 @@
 {
   "name": "@martinshaw/header-react",
-  "version": "0.1.0",
+  "version": "1.0.0",
+  "description": "React identity header for Martin Shaw sites.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/martinshaw/branding.git",
+    "directory": "packages/header-react"
+  },
   "type": "module",
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",

@@ -1,7 +1,12 @@
 {
   "name": "@martinshaw/header-core",
-  "version": "0.1.0",
-  "private": true,
+  "version": "1.0.0",
+  "description": "Shared Martin Shaw header styles, fonts, palette, and schema helpers.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/martinshaw/branding.git",
+    "directory": "packages/header-core"
+  },
   "type": "module",
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",

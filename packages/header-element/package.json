@@ -1,6 +1,12 @@
 {
   "name": "@martinshaw/header-element",
-  "version": "0.1.0",
+  "version": "1.0.0",
+  "description": "Web component identity header for Martin Shaw sites.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/martinshaw/branding.git",
+    "directory": "packages/header-element"
+  },
   "type": "module",
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
