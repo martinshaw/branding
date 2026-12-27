@@ -95,7 +95,7 @@ export const HEADER_CSS = `
 .brand-segment::before {
   content: "";
   position: absolute;
-  inset: 0 0 2px 0;
+  inset: 1px 0 2px 0;
   z-index: -2;
   background: var(--brand-background);
   pointer-events: none;
