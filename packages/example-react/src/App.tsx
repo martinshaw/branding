@@ -1,14 +1,11 @@
-import { BrandHeader, type Palette } from "@martinshaw/header-react";
-
-const PALETTE: Palette = {
-  background: "#1c2430",
-  foreground: "#f4f7fb",
-  muted: "#b7c3d4",
-  border: "#3c4b60",
-  accent: "#9ec1ff",
-};
+import { useState } from "react";
+import { BrandHeader } from "@martinshaw/header-react";
+import { DEFAULT_PALETTE_ID, PALETTES } from "./palettes";
 
 export function App() {
+  const [paletteId, setPaletteId] = useState(DEFAULT_PALETTE_ID);
+  const selected = PALETTES.find((item) => item.id === paletteId) ?? PALETTES[0];
+
   return (
     <div className="page">
       <BrandHeader
@@ -17,7 +14,7 @@ export function App() {
         siteType="Product"
         siteName="March-ve"
         siteHref="/"
-        palette={PALETTE}
+        palette={selected.palette}
       />
       <main>
         <h1>React header example</h1>
@@ -26,6 +23,19 @@ export function App() {
           brand name, site type, site name, and palette immediately, then loads the site-type menu.
           Click the site type to open the menu, and the site name to return to this site.
         </p>
+        <fieldset className="palette-switcher">
+          <legend>Palette</legend>
+          {PALETTES.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              aria-pressed={item.id === selected.id}
+              onClick={() => setPaletteId(item.id)}
+            >
+              {item.label}
+            </button>
+          ))}
+        </fieldset>
       </main>
     </div>
   );

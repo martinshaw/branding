@@ -31,6 +31,6 @@ pnpm dev:react
 pnpm dev:html
 ```
 
-The React example runs at `http://127.0.0.1:5173`. The HTML example runs at `http://127.0.0.1:5174`.
+The React example runs at `http://127.0.0.1:5173`. The HTML example runs at `http://127.0.0.1:5174`. Each example has a palette switcher that changes the header colours.
 
 `.cursorignore` keeps agent file reads off dependencies, build output, and local env files. `.cursorindexingignore` keeps those generated files out of codebase search. `.env.example` stays readable.
