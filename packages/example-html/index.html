@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HTML header example</title>
+    <link rel="preload" href="/fonts/source-sans-3-regular.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/source-sans-3-bold.woff2" as="font" type="font/woff2" crossorigin />
+    <style>
+      @font-face {
+        font-family: "Source Sans 3";
+        src: url("/fonts/source-sans-3-regular.woff2") format("woff2");
+        font-weight: 400;
+        font-style: normal;
+        font-display: block;
+      }
+      @font-face {
+        font-family: "Source Sans 3";
+        src: url("/fonts/source-sans-3-bold.woff2") format("woff2");
+        font-weight: 700;
+        font-style: normal;
+        font-display: block;
+      }
+      :root {
+        font-family: "Source Sans 3", "Source Sans Pro", "Segoe UI", sans-serif;
+      }
+    </style>
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <martin-brand-header
+      site="example-html"
+      brand-name="Martin Shaw"
+      site-type="Recent"
+      site-name="Branding Example Site"
+      site-href="/"
+      palette='{"background":"#f6f1e7","foreground":"#1d1a16","muted":"#6d6458","border":"#d9cfc0","accent":"#8a3b12"}'
+    ></martin-brand-header>
+    <main>
+      <h1>HTML header example</h1>
+      <p>
+        This site depends on <code>@martinshaw/header-element</code>. The header shows this site&apos;s
+        brand name, site type, site name, and palette immediately, then loads the site-type menu.
+        Click the site type to open the menu, and the site name to return to this site.
+      </p>
+      <fieldset class="palette-switcher">
+        <legend>Palette</legend>
+      </fieldset>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

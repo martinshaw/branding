@@ -1,0 +1,48 @@
+:root {
+  color: #1c2430;
+  background: #eef2f6;
+  font-family: "Source Sans 3", "Source Sans Pro", "Segoe UI", sans-serif;
+}
+
+body {
+  margin: 0;
+}
+
+main {
+  max-width: 42rem;
+  padding: 2rem 1.25rem;
+}
+
+button {
+  font: inherit;
+  padding: 0.45rem 0.8rem;
+}
+
+.palette-switcher {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 1.4rem 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.palette-switcher legend {
+  padding: 0;
+  margin-right: 0.2rem;
+  font-weight: 700;
+}
+
+.palette-switcher button {
+  border: 1px solid currentColor;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.palette-switcher button[aria-pressed="true"] {
+  background: #1c2430;
+  border-color: #1c2430;
+  color: #f4f7fb;
+}

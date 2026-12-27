@@ -1,0 +1,39 @@
+{
+  "name": "@martinshaw/header-react",
+  "version": "1.0.0",
+  "description": "React identity header for Martin Shaw sites.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/martinshaw/branding.git",
+    "directory": "packages/header-react"
+  },
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": ["dist"],
+  "scripts": {
+    "build": "node ./build.mjs",
+    "test": "node --test ./test/exports.test.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "peerDependencies": {
+    "react": "^18.0.0 || ^19.0.0",
+    "react-dom": "^18.0.0 || ^19.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.2",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "dependencies": {
+    "@martinshaw/header-core": "workspace:*"
+  }
+}
